@@ -1,0 +1,86 @@
+<div class="card">
+  <div class="card-header">
+    <h6 class="mb-0">Aggiungi Film</h6>
+  </div>
+  <div class="card-body">
+    <form (ngSubmit)="submit()" #form="ngForm">
+
+      <div class="mb-3">
+        <label class="form-label">Titolo</label>
+        <input
+          type="text"
+          class="form-control form-control-sm"
+          [(ngModel)]="nuovoFilm.titolo"
+          name="titolo"
+          required
+        >
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Regista</label>
+        <input
+          type="text"
+          class="form-control form-control-sm"
+          [(ngModel)]="nuovoFilm.regista"
+          name="regista"
+          required
+        >
+      </div>
+
+      <div class="row g-2 mb-3">
+        <div class="col">
+          <label class="form-label">Anno</label>
+          <input
+            type="number"
+            class="form-control form-control-sm"
+            [(ngModel)]="nuovoFilm.anno"
+            name="anno"
+            required
+          >
+        </div>
+        <div class="col">
+          <label class="form-label">Incasso (M€)</label>
+          <input
+            type="number"
+            class="form-control form-control-sm"
+            [(ngModel)]="nuovoFilm.incasso"
+            name="incasso"
+            step="0.1"
+            required
+          >
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Nazione</label>
+        <input
+          type="text"
+          class="form-control form-control-sm"
+          [(ngModel)]="nuovoFilm.nazione"
+          name="nazione"
+          required
+        >
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Casa Produttrice</label>
+        <input
+          type="text"
+          class="form-control form-control-sm"
+          [(ngModel)]="nuovoFilm.casa_prod"
+          name="casa_prod"
+          required
+        >
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-primary btn-sm"
+        [disabled]="form.invalid"
+      >
+        Aggiungi
+      </button>
+
+    </form>
+  </div>
+</div>

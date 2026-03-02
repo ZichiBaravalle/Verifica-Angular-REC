@@ -1,0 +1,22 @@
+<div class="card mb-3">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h6 class="mb-0">Clienti che hanno affittato questo film</h6>
+    <span class="badge bg-secondary">
+      {{ clienti.filter(c => c.film_affittati.includes(this.film?.id || -1)).length }}
+    </span>
+  </div>
+
+  @if (clienti.filter(c => c.film_affittati.includes(this.film?.id || -1)).length > 0) {
+    <ul class="list-group list-group-flush">
+      @for (c of clienti; track $index) {
+        @if (c.film_affittati.includes(this.film?.id || -1)) {
+          <li class="list-group-item">{{ c.nome }} {{ c.cognome }}</li>
+        }
+      }
+    </ul>
+  } @else {
+    <div class="card-body text-muted">
+      Nessun cliente ha affittato questo film.
+    </div>
+  }
+</div>

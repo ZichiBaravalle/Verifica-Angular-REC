@@ -1,0 +1,28 @@
+<div class="card mb-3">
+  <div class="card-header">
+    <h6 class="mb-0">Casa Produttrice</h6>
+  </div>
+  <div class="card-body">
+    <dl class="row mb-0">
+      <dt class="col-sm-4">Nome</dt>
+      <dd class="col-sm-8">{{ casa?.nome }}</dd>
+
+      <dt class="col-sm-4">Anno Fondazione</dt>
+      <dd class="col-sm-8">{{ casa?.anno_fondazione }}</dd>
+
+      <dt class="col-sm-4">Sede</dt>
+      <dd class="col-sm-8">{{ casa?.sede }}</dd>
+
+      <dt class="col-sm-4">CEO</dt>
+      <dd class="col-sm-8">{{ casa?.ceo }}</dd>
+
+      <dt class="col-sm-4 mb-0">Dipendenti</dt>
+      <dd class="col-sm-8 mb-0">{{ casa?.dipendenti }}</dd>
+    </dl>
+  </div>
+  <div class="card-footer">
+    <button class="btn btn-primary btn-sm" (click)="inviaIncassoAlPadre()">
+      Calcola incasso totale
+    </button>
+  </div>
+</div>

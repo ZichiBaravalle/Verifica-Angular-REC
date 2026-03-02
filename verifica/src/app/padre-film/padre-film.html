@@ -1,0 +1,83 @@
+<div class="container py-4">
+
+  <div class="mb-4">
+    <h2 class="fw-semibold">Gestione Film</h2>
+    <hr>
+  </div>
+
+  <div class="row g-4">
+
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-header">
+          <h6 class="mb-0">Lista Film</h6>
+        </div>
+        <div class="list-group list-group-flush">
+          @for (f of film; track $index) {
+            <button
+              type="button"
+              class="list-group-item list-group-item-action"
+              [class.active]="f.id === filmSelezionato?.id"
+              (click)="setFilm(f)"
+            >
+              <div class="fw-medium">{{ f.titolo }}</div>
+              <small class="text-muted">{{ f.regista }} &mdash; {{ f.anno }}</small>
+              @if (f.nazione === 'Italia') {
+                <span class="badge bg-warning text-dark ms-1">ITA</span>
+              }
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-5">
+      @if (filmSelezionato) {
+
+        <div class="card mb-3">
+          <div class="card-header">
+            <h6 class="mb-0">Dettagli Film</h6>
+          </div>
+          <div class="card-body">
+            <dl class="row mb-0">
+              <dt class="col-sm-4">Titolo</dt>
+              <dd class="col-sm-8">{{ filmSelezionato.titolo }}</dd>
+              <dt class="col-sm-4">Regista</dt>
+              <dd class="col-sm-8">{{ filmSelezionato.regista }}</dd>
+              <dt class="col-sm-4">Anno</dt>
+              <dd class="col-sm-8">{{ filmSelezionato.anno }}</dd>
+              <dt class="col-sm-4">Nazione</dt>
+              <dd class="col-sm-8">{{ filmSelezionato.nazione }}</dd>
+              <dt class="col-sm-4">Incasso</dt>
+              <dd class="col-sm-8 mb-0">{{ filmSelezionato.incasso }}M €</dd>
+            </dl>
+          </div>
+        </div>
+
+        <figlio-cliente [film]="filmSelezionato"></figlio-cliente>
+
+        <app-figlio-casa-editrice
+          [casa]="caseProduttrici.find(c => c.nome === filmSelezionato?.casa_prod)"
+          (inviaIncasso)="aggiornaIncassoTotale($event)">
+        </app-figlio-casa-editrice>
+
+        @if (incassoTotale != 0) {
+          <div class="alert alert-success mt-3 mb-0">
+            Incasso totale calcolato: <strong>{{ incassoTotale.toFixed(2) }}M €</strong>
+          </div>
+        }
+
+      } @else {
+        <div class="text-muted border rounded p-4 text-center">
+          Seleziona un film dalla lista per visualizzare i dettagli.
+        </div>
+      }
+    </div>
+
+    <div class="col-md-3">
+      <app-figlio-aggiungi-film (filmAggiunto)="aggiungiFilm($event)"></app-figlio-aggiungi-film>
+    </div>
+
+  </div>
+
+</div>
